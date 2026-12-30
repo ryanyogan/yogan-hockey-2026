@@ -1,6 +1,6 @@
 # Installing the site to a home screen (#130)
 
-> **The shell shown here is superseded by [agate.md](../agate.md) on 2026-10-11.** The Agate look replaced the top bar, tab bar, sidebar and colours in #168 to #174, so those results and the screenshots are kept as history; the manifest and icons are still what ships, and `scripts/install-check.mjs` still checks them.
+> The report and screenshots document the original Yogan Hockey installation. The current [Agate design](../agate.md) and Hockey House branding are reflected in the install details and phone checklist below.
 
 What was checked by machine, what it showed, and what only a real phone can confirm. The
 numbers are in `report.json` beside this file; `node scripts/install-check.mjs <baseURL> <outDir>`
@@ -8,22 +8,22 @@ writes it and the seven shots again (see the build notes for the `TMPDIR` it nee
 
 ## What a phone is given
 
-- **Manifest** at `/manifest.webmanifest` (`apps/web/app/manifest.ts`, from `lib/install.ts`):
-  name "Yogan Hockey", short name "Hockey", `display: standalone`, `start_url`, `scope` and `id`
-  all `/`, paper (`#fbfaf7`) for `background_color` and `theme_color`, and four PNG icons: 192
+- **Manifest** at `/manifest.webmanifest` (`apps/web/src/routes/manifest[.]webmanifest.ts`, from `lib/install.ts`):
+  name and short name "Hockey House", `display: standalone`, `start_url`, `scope` and `id`
+  all `/`, paper (`#fafaf8`) for `background_color` and `theme_color`, and four PNG icons: 192
   and 512, each plain and maskable.
 - **Bars' colour**: two `theme-color` tags. Until the page hydrates each of the operating
   system's preferences gets its own theme's page colour; from then on both carry the colour of
   the theme shown, so a visitor who chose the other theme gets bars that match the page.
-- **iOS**: `apple-touch-icon` (180px), `apple-mobile-web-app-title` "Hockey", status bar style
+- **iOS**: `apple-touch-icon` (180px), `apple-mobile-web-app-title` "Hockey House", status bar style
   `default`, `mobile-web-app-capable` and Apple's older name for it, and 24 splash images: 12
   iPhone screens, portrait, in paper and in slate, chosen by `prefers-color-scheme`.
 - **Shell**: `viewport-fit=cover`, and `env(safe-area-inset-*)` added to the padding of the top
-  bar, the phone's tab bar, the sidebar, the ticker strip, the page and the footer.
+  bar, the page and the footer.
 - **Favicon**: `/favicon.ico` and a 64px PNG. The site had none; every visit used to ask the
   Worker for `/favicon.ico` and get the not-found page.
 
-The icon is the wordmark's initials, "Y/H" in Geist Mono Bold between two ledger rules, ink on
+The icon is the wordmark's initials, "H/H" in Geist Mono Bold between two ledger rules, ink on
 paper. `pnpm app-icons` draws all of it (`scripts/app-icons.ts`).
 
 ## Results
@@ -89,18 +89,17 @@ and `sideways-light-667-top.png` and `-bottom.png` (no bands drawn on those two)
 Android, Chrome:
 
 - [ ] The menu offers "Install app" (or "Add to Home screen") on `hockey.yogan.dev`.
-- [ ] The home screen icon is "Y/H" on paper, whole inside the launcher's shape, named "Hockey".
-- [ ] It opens with no address bar; the splash is paper with the icon and "Yogan Hockey".
-- [ ] The status bar is paper in the light theme and slate after "dark mode" is pressed.
+- [ ] The home screen icon is "H/H" on paper, whole inside the launcher's shape, named "Hockey House".
+- [ ] It opens with no address bar; the splash is paper with the icon and "Hockey House".
+- [ ] The status bar is paper in the light theme and slate after "Night" is pressed.
 
 iPhone, Safari (Share, then Add to Home Screen):
 
-- [ ] The sheet proposes the name "Hockey" and shows the "Y/H" icon.
+- [ ] The sheet proposes the name "Hockey House" and shows the "H/H" icon.
 - [ ] It opens with no Safari bars, and a splash of the mark on paper (light) or slate (dark).
-- [ ] Nothing sits under the notch or island: the wordmark and "dark mode" are both reachable.
-- [ ] The tab bar's five places sit above the home bar, and its colour runs under the home bar
-      to the bottom edge.
-- [ ] Scrolled to the end, the footer's last line is above the tab bar.
+- [ ] Nothing sits under the notch or island: the wordmark and "Night" are both reachable.
+- [ ] All six sections are reachable in the navigation.
+- [ ] Scrolled to the end, the footer's last line is above the home bar.
 - [ ] Turned sideways, nothing is under the notch.
 - [ ] The status bar is readable in both themes (see the limit above if the theme and the
       phone's own setting differ).

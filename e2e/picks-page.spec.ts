@@ -8,7 +8,7 @@ test("the Picks page is in the masthead, and has its figures, tonight's picks an
   page,
 }) => {
   const sent = await (await page.request.get("/picks")).text();
-  expect(sent).toContain("<title>Picks · Yogan Hockey</title>");
+  expect(sent).toContain("<title>Picks · Hockey House</title>");
   expect(sent.match(/data-slot="picks-stat"/g)).toHaveLength(3);
   expect(sent.match(/data-slot="brief"/g)).toHaveLength(9);
   expect(sent.match(/data-slot="piece"/g)).toHaveLength(3);
@@ -16,7 +16,7 @@ test("the Picks page is in the masthead, and has its figures, tonight's picks an
   await page.goto("/");
   await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Picks" }).click();
   await expect(page).toHaveURL("/picks");
-  await expect(page).toHaveTitle("Picks · Yogan Hockey");
+  await expect(page).toHaveTitle("Picks · Hockey House");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Picks");
   await expect(
     page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Picks" }),

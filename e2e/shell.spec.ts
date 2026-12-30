@@ -19,8 +19,12 @@ test("the masthead is the dateline strip, the wordmark and the sections at any w
 
   // Desktop: the wordmark leads home.
   const masthead = page.getByRole("banner");
-  const wordmark = masthead.getByRole("link", { name: "Yogan Hockey" });
+  const wordmark = masthead.getByRole("link", { name: "Hockey House" });
   await expect(wordmark).toHaveAttribute("href", "/");
+  await expect(page.getByRole("contentinfo")).toContainText("Hockey House · 2026");
+  for (const label of ["application-name", "apple-mobile-web-app-title"]) {
+    await expect(page.locator(`meta[name="${label}"]`)).toHaveAttribute("content", "Hockey House");
+  }
   // The sections are written once, in a row of their own under the wordmark.
   const sections = page.getByRole("navigation", { name: "Site" });
   await expect(page.locator('nav[aria-label="Site"]')).toHaveCount(1);

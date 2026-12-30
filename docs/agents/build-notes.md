@@ -999,3 +999,8 @@ None of this is in the code: see "Favorites were removed" near the top. Kept for
 - **`&&` after a subshell that ends in `| tail` does not stop on the subshell's failure**: `(pnpm typecheck | tail) && git commit` committed a type error. Run the check on its own line and read it.
 - **Scripts**: `agate-home-compare.mjs` and `agate-masthead-compare.mjs` are deleted (they compared Home and the masthead with the prototype, which draws neither any more; earlier notes that name them are history). `agate-masthead-shots.mjs <site> [out-dir]` and `agate-home-shots.mjs <site> [out-dir]` take the site's pictures only. `install-check.mjs` measures the strip, the wordmark and the sections separately, wants exactly two theme buttons and six places, and needs a short `TMPDIR` (`/tmp/claude-1000/ic` worked; the session's scratchpad path is too long for Chromium's socket).
 - **The prototype's `.dark` tokens were moved to the site's night values** so its other pages are compared in the right colours; its Home and masthead were not redrawn, and `prototypes/agate/capture.mjs` still shoots them as they were. Its old `home-*` pictures were removed from `docs/design/agate/`; Home's are in `docs/design/front-page/`.
+
+## Hockey House
+
+- The October front-page artboards and installation report still show the original name. With Newsreader loaded, Hockey House spans 350px at 390px and 288px at 320px, so the original wordmark sizing fits both widths.
+- A name change reaches the installed app through `lib/install.ts`. The initials in `scripts/app-icons.ts` are drawn separately. Run `pnpm app-icons` for both the favicons and splash screens, then check the deployed HTML with `scripts/check-public.sh`, which matches the public name.

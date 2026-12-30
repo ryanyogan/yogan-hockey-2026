@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { EspnFetchError, EspnParseError } from "@yogan-hockey/espn";
+import { APP_NAME } from "./install";
 
 /**
  * The status of a page whose read failed.
@@ -45,7 +46,7 @@ const LAST_RESORT_PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Not answering · Yogan Hockey</title>
+<title>Not answering · ${APP_NAME}</title>
 <style>
 :root { color-scheme: light dark; --background: #fafaf8; --foreground: #111111; }
 @media (prefers-color-scheme: dark) { :root { --background: #1b1b19; --foreground: #ece9e1; } }
@@ -64,7 +65,7 @@ p { margin: 0; padding-top: 12px; }
 </style>
 </head>
 <body>
-<a class="wordmark" href="/">Yogan Hockey</a>
+<a class="wordmark" href="/">${APP_NAME}</a>
 <div class="rule"></div>
 <h1>Page <span>not read</span></h1>
 <p>The site could not draw this page just now.

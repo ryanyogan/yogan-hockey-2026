@@ -1,4 +1,4 @@
-The 2026 rebuild of Yogan Hockey: TypeScript on Cloudflare (a backend on the Agents SDK, a TanStack Start UI rendered on the server with no server components: ADR 0009), one pnpm monorepo. The Elixir app at `ryanyogan/yogan_hockey` (local clone: `../yogan_hockey`) is the parity reference.
+Hockey House is the 2026 rebuild of Yogan Hockey. This pnpm monorepo uses TypeScript on Cloudflare, the Agents SDK for the backend and TanStack Start for the server-rendered UI without server components (ADR 0009). The Elixir app at `ryanyogan/yogan_hockey` (local clone `../yogan_hockey`) is the parity reference.
 
 ## How work is done
 

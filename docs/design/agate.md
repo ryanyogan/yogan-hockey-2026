@@ -1,6 +1,6 @@
 # Agate — the approved look
 
-Yogan Hockey as the sports section of a newspaper. Ryan picked this direction ("B · Agate") out of three on Oct 11, 2026, after desktop and phone artboards. It is the visual target, and has been the whole site's look since #168 to #174; the tuned ledger (`tuned-ledger.md`) is superseded. Features and behaviour are the Parity Reference's; only the look and the page structure are Agate's.
+Hockey House as the sports section of a newspaper. Ryan picked this direction ("B · Agate") out of three on Oct 11, 2026, after desktop and phone artboards. It is the visual target, and has been the whole site's look since #168 to #174; the tuned ledger (`tuned-ledger.md`) is superseded. Features and behaviour are the Parity Reference's; only the look and the page structure are Agate's.
 
 - **Since #240 (Oct 13, 2026) Home, the masthead, the footer and the colour tokens are the front page's**: Ryan's handoff in issue #240 and its two artboards, `docs/design/front-page/Main.dc.html` (day) and `Night.dc.html` (night, lifted), 1280px wide, plain inline-styled HTML to be read for exact values. § "The front page" below describes them, and `node scripts/front-page-check.mjs` measures Home against the handoff's acceptance lines. Where this document and that section disagree about Home, the masthead, the footer or a colour, that section is right; § "Page anatomy (Home)" and § "Phone" are kept as the history of what Home was.
 - Prototype: `prototypes/agate` (`pnpm prototype:agate`, port 5129). It is the pixel target for every route but Home, and it no longer draws the masthead, the footer or Home as the site does.
@@ -88,7 +88,7 @@ The other routes still draw the four rules of § Rules (heavy, plain, hairline u
 
 On a phone it is one column in that order, the standings last under a hairline, every grid one column.
 
-**Footer**: the double rule, the credit on the left and "Yogan Hockey · 2026" on the right.
+**Footer**: the double rule, the credit on the left and "Hockey House · 2026" on the right.
 
 **Checked by** `node scripts/front-page-check.mjs <site>` (column heights, every rule's kind, nothing filled, night's colours and contrast, no overflow and one column at 360 and 390), `e2e/dashboard.spec.ts`, and `scripts/tap-targets.mjs`.
 

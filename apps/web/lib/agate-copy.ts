@@ -7,6 +7,7 @@ import {
 } from "@yogan-hockey/schemas";
 import { tonightGames } from "./dashboard";
 import { gameTime, slateDate } from "./game-time";
+import { APP_NAME } from "./install";
 import { pickedSide } from "./picks";
 import { betweenPeriods, gameStatusLine, periodLabel, slateCounts } from "./scoreboard-view";
 
@@ -402,7 +403,7 @@ export const SEPARATOR = " · ";
 export const CREDIT = "Scores and stats from ESPN";
 
 /** The mark at the end of the footer. */
-export const COLOPHON = "Yogan Hockey · 2026";
+export const COLOPHON = `${APP_NAME} · 2026`;
 
 /**
  * The masthead's lines, from the slate and the season's record. A count of zero is dropped. The

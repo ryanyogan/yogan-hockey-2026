@@ -1,4 +1,5 @@
 import { COLOPHON } from "../../lib/agate-copy";
+import { APP_NAME } from "../../lib/install";
 
 /**
  * The foot of every page (#240): the 3px double rule, which only this and the masthead have,
@@ -16,7 +17,7 @@ export function SiteFooter() {
         >
           ESPN
         </a>
-        . Yogan Hockey is a family project, not affiliated with ESPN or the NHL.
+        . {APP_NAME} is a family project, not affiliated with ESPN or the NHL.
       </p>
       <p className="whitespace-nowrap uppercase tracking-[0.1em]">{COLOPHON}</p>
     </footer>

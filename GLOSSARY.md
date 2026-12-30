@@ -1,11 +1,11 @@
-# Yogan Hockey
+# Hockey House
 
-A family hockey dashboard: live NHL scores and stats, plus the seasons of the family's own players.
+A family NHL dashboard with live scores, standings, game replays and a season record for model predictions.
 
 ## Language
 
 **Tracked Player**:
-A family member whose season the site follows outside the NHL. Currently only Rylan Yogan; Andrew Yogan was one in the Parity Reference and is not carried over.
+A family member whose season an earlier version tracked outside the NHL. The original app tracked Andrew Yogan. The rebuild retired this feature.
 _Avoid_: Featured player, family player
 
 **Rylan Yogan**:

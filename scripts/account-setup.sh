@@ -335,7 +335,7 @@ verify_token() {
 
 # ──────────────────────────────────────────────────────────────────────────
 
-banner "Yogan Hockey 2026: Cloudflare account setup (issue #$ISSUE)"
+banner "Hockey House: Cloudflare account setup (issue #$ISSUE)"
 
 # ── 1 ─────────────────────────────────────────────────────────────────────
 stage "Preflight"

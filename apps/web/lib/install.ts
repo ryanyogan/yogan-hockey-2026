@@ -4,9 +4,9 @@
  * `scripts/app-icons.ts`, which reads the names and colours here.
  */
 
-export const APP_NAME = "Yogan Hockey";
+export const APP_NAME = "Hockey House";
 /** The label under the home screen icon: iOS cuts a longer one short. */
-export const APP_SHORT_NAME = "Hockey";
+export const APP_SHORT_NAME = APP_NAME;
 
 /** Each theme's page background (`--background` in the UI package's `theme.css`). */
 export const THEME_COLORS = { light: "#fafaf8", dark: "#1b1b19" } as const;

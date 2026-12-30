@@ -1,7 +1,7 @@
 import type { BrowserContextOptions, Page } from "@playwright/test";
 import { expect, shellHydrated, test } from "./test";
 
-const TITLE = "Toronto Maple Leafs · Yogan Hockey";
+const TITLE = "Toronto Maple Leafs · Hockey House";
 
 const tabs = (page: Page) => page.getByRole("navigation", { name: "Team" });
 const section = (page: Page, title: RegExp) =>
@@ -200,7 +200,7 @@ test("a team's page shows each tab from a pasted URL, titled with the team's nam
 
   // An id that is no team's: "team not found", with the way back to the teams.
   await paste("/nhl/teams/leafs", async (page) => {
-    await expect(page).toHaveTitle("Team not found · Yogan Hockey");
+    await expect(page).toHaveTitle("Team not found · Hockey House");
     await expect(page.getByRole("heading", { name: /^Team not found/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "All teams" })).toHaveAttribute(
       "href",
@@ -211,7 +211,7 @@ test("a team's page shows each tab from a pasted URL, titled with the team's nam
     const lost = await page.request.get("/nhl/teams/21/coaches");
     expect(lost.status()).toBe(404);
     const lostPage = await lost.text();
-    expect(lostPage).toContain("<title>Not found · Yogan Hockey</title>");
+    expect(lostPage).toContain("<title>Not found · Hockey House</title>");
     expect(lostPage).toContain("Nothing is kept at this address.");
     expect(lostPage).not.toContain('data-slot="team-header"');
 
@@ -230,7 +230,7 @@ test("a team that cannot be read says so inside the shell, with a retry and a wa
 }) => {
   const response = await page.goto("/nhl/teams/1");
   expect(response?.status()).toBe(503);
-  await expect(page).toHaveTitle("Not answering · Yogan Hockey");
+  await expect(page).toHaveTitle("Not answering · Hockey House");
   await expect(page.getByRole("navigation", { name: "Site" })).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
 

@@ -2,6 +2,7 @@ import type { SeasonRecord } from "@yogan-hockey/schemas";
 import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
 import { CREDIT, dateline, datelineDate, datelineYear, SEPARATOR } from "../../lib/agate-copy";
+import { APP_NAME } from "../../lib/install";
 import { currentNavItem, NAV_ITEMS, type NavItem, showsScoreStrip } from "../../lib/nav";
 import { useHydrated } from "../../lib/use-hydrated";
 import { usePathname, useSearchParam } from "../../lib/use-page-address";
@@ -54,7 +55,7 @@ export function Wordmark() {
   const Tag = usePathname() === "/" ? "h1" : "p";
   return (
     <Tag data-slot="wordmark" className={wordmark}>
-      <Link href="/">Yogan Hockey</Link>
+      <Link href="/">{APP_NAME}</Link>
     </Tag>
   );
 }

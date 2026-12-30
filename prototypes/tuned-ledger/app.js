@@ -97,15 +97,15 @@ function shell(page) {
   return `
     <div class="shell">
       <aside class="sidebar">
-        <a class="wordmark" href="#/home">YOGAN/HOCKEY</a>
+        <a class="wordmark" href="#/home">HOCKEY/HOUSE</a>
         <nav aria-label="Site">${links("nav-item")}</nav>
         ${toggle}
       </aside>
       <div class="column">
-        <header class="topbar"><a class="wordmark" href="#/home">YOGAN/HOCKEY</a>${toggle}</header>
+        <header class="topbar"><a class="wordmark" href="#/home">HOCKEY/HOUSE</a>${toggle}</header>
         ${strip()}
         <main>${page}</main>
-        <footer class="footer">Scores and stats from <a href="https://www.espn.com/nhl/">ESPN</a>. Yogan Hockey is a family project, not affiliated with ESPN or the NHL.</footer>
+        <footer class="footer">Scores and stats from <a href="https://www.espn.com/nhl/">ESPN</a>. Hockey House is a family project, not affiliated with ESPN or the NHL.</footer>
       </div>
       <nav class="tabbar" aria-label="Site">${links("")}</nav>
     </div>`;

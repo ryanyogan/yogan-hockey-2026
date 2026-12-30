@@ -2,7 +2,7 @@
 
 Hockey House is the NHL scoreboard at [hockey.yogan.dev](https://hockey.yogan.dev). It tracks live games, standings and season results for model predictions.
 
-I rebuilt [Yogan Hockey](https://github.com/ryanyogan/yogan_hockey) in 2026 with TypeScript on Cloudflare. The Agents SDK backend and TanStack Start UI (shadcn + Tailwind) share one pnpm monorepo.
+I rebuilt the [original Elixir scoreboard](https://github.com/ryanyogan/yogan_hockey) in 2026 with TypeScript on Cloudflare. The Agents SDK backend and TanStack Start UI (shadcn + Tailwind) share one pnpm monorepo.
 
 What is left is tracked against the parity checklist ([#55](https://github.com/ryanyogan/yogan-hockey-2026/issues/55)).
 

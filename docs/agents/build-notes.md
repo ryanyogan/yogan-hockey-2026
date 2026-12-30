@@ -1002,5 +1002,5 @@ None of this is in the code: see "Favorites were removed" near the top. Kept for
 
 ## Hockey House
 
-- The October front-page artboards and installation report still show the original name. With Newsreader loaded, Hockey House spans 350px at 390px and 288px at 320px, so the original wordmark sizing fits both widths.
+- The October front-page screenshots and installation report still show the original name. With Newsreader loaded, Hockey House spans 350px at 390px and 288px at 320px, so the original wordmark sizing fits both widths.
 - A name change reaches the installed app through `lib/install.ts`. The initials in `scripts/app-icons.ts` are drawn separately. Run `pnpm app-icons` for both the favicons and splash screens, then check the deployed HTML with `scripts/check-public.sh`, which matches the public name.

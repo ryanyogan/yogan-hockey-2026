@@ -208,7 +208,7 @@ KV_PREVIEW_TITLE="yogan-hockey-cache-preview"
 D1_NAME="yogan-hockey"
 D1_PREVIEW_NAME="yogan-hockey-preview"
 AI_GATEWAY_NAME="yogan-hockey"
-ACCESS_APP_NAME="Yogan Hockey"
+ACCESS_APP_NAME="Hockey House"
 ACCESS_POLICY_NAME="Owner only"
 API_TOKEN_NAME="yogan-hockey-2026 GitHub Actions"
 COMMENT_MARKER="<!-- account-setup-wizard -->"
@@ -335,7 +335,7 @@ verify_token() {
 
 # ──────────────────────────────────────────────────────────────────────────
 
-banner "Yogan Hockey 2026: Cloudflare account setup (issue #$ISSUE)"
+banner "Hockey House: Cloudflare account setup (issue #$ISSUE)"
 
 # ── 1 ─────────────────────────────────────────────────────────────────────
 stage "Preflight"

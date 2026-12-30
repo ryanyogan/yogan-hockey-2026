@@ -104,7 +104,7 @@ function masthead() {
     </div>
   </div>
   <header class="masthead">
-    <${nameplate} class="wordmark"><a href="${esc(pageHref(null))}">Yogan Hockey</a></${nameplate}>
+    <${nameplate} class="wordmark"><a href="${esc(pageHref(null))}">Hockey House</a></${nameplate}>
     <p class="masthead__date">${esc(slate.date)}</p>
   </header>
   <div class="dateline">
@@ -446,7 +446,7 @@ function render() {
   document.getElementById("app").innerHTML = `
   <div class="page">
     ${masthead()}${onPicks ? picksPage() : home()}
-    <footer class="footer"><p>Scores and stats from <a href="#">ESPN</a>. Yogan Hockey is a family project, not affiliated with ESPN or the NHL.</p></footer>
+    <footer class="footer"><p>Scores and stats from <a href="#">ESPN</a>. Hockey House is a family project, not affiliated with ESPN or the NHL.</p></footer>
   </div>
   ${switcher()}`;
 }

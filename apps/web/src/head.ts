@@ -2,7 +2,7 @@ import { APPLE_SPLASH_IMAGES } from "../lib/app-splash.generated";
 import { APP_NAME, APP_SHORT_NAME, APPLE_ICON, FAVICON_PNG } from "../lib/install";
 import stylesheet from "./globals.css?url";
 
-/** A page's title as the tab shows it: "NHL standings · Yogan Hockey". Home's is the name alone. */
+/** A page's title as the tab shows it: "NHL standings · Hockey House". Home's is the name alone. */
 export function pageTitle(title?: string): string {
   return title == null ? APP_NAME : `${title} · ${APP_NAME}`;
 }

@@ -2,6 +2,7 @@ import type { SeasonRecord } from "@yogan-hockey/schemas";
 import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
 import { CREDIT, dateline, datelineDate, datelineYear, SEPARATOR } from "../../lib/agate-copy";
+import { APP_NAME } from "../../lib/install";
 import { currentNavItem, NAV_ITEMS, type NavItem, showsScoreStrip } from "../../lib/nav";
 import { useHydrated } from "../../lib/use-hydrated";
 import { usePathname, useSearchParam } from "../../lib/use-page-address";
@@ -30,7 +31,7 @@ import { wordmark } from "./wordmark";
  * to `max-md`.
  */
 const SECTION =
-  "inline-flex items-center font-semibold text-[14px] uppercase tracking-[0.14em] underline-offset-4 hover:[&:not([aria-current])]:underline focus-visible:outline-offset-2 aria-[current=page]:text-kicker max-md:min-h-11 max-md:min-w-11 max-md:flex-[1_0_auto] max-md:justify-center max-md:px-[3px] max-md:text-[13px] max-md:leading-none max-md:tracking-[0.06em] max-[24.375rem]:px-[2px] max-[24.375rem]:text-[12px] max-[24.375rem]:tracking-[0.04em]";
+  "inline-flex items-center font-semibold text-[14px] uppercase tracking-[0.14em] underline-offset-4 hover:[&:not([aria-current])]:underline focus-visible:outline-offset-2 aria-[current=page]:text-kicker max-md:min-h-11 max-md:min-w-11 max-md:flex-[1_0_auto] max-md:justify-center max-md:px-[3px] max-md:text-[13px] max-md:leading-none max-md:tracking-[0.06em] max-[24.375rem]:px-[2px] max-[24.375rem]:text-[12px] max-[24.375rem]:tracking-[0.04em] max-[22.5rem]:tracking-normal";
 
 function Sections({ current }: { current: NavItem | undefined }) {
   return NAV_ITEMS.map((item) => (
@@ -54,7 +55,7 @@ export function Wordmark() {
   const Tag = usePathname() === "/" ? "h1" : "p";
   return (
     <Tag data-slot="wordmark" className={wordmark}>
-      <Link href="/">Yogan Hockey</Link>
+      <Link href="/">{APP_NAME}</Link>
     </Tag>
   );
 }
@@ -134,7 +135,7 @@ export function ScoreStripPlace({ children }: { children: ReactNode }) {
  * thumb 44px tall (`tap-target`), which the strip's 54px has room for.
  */
 const THEME_BUTTON =
-  "tap-target min-h-[30px] min-w-11 cursor-pointer border border-foreground px-3 py-[6px] uppercase leading-none tracking-[0.08em] focus-visible:outline-offset-2";
+  "tap-target min-h-[30px] min-w-11 cursor-pointer border border-foreground px-3 max-[22.5rem]:px-1.5 py-[6px] uppercase leading-none tracking-[0.08em] focus-visible:outline-offset-2";
 /*
  * The button of the theme shown is filled with ink, the other is the page with ink words. Both
  * are written out for each theme, under `dark:` for one of them: which is shown is CSS's to say,

@@ -80,7 +80,7 @@ function render() {
   });
   document.querySelector("#content").innerHTML =
     `<div class="page-heading"><h1>${view.title}</h1><span class="page-meta">Oct 6, 2026 · Sample</span></div>${view.render()}`;
-  document.title = `${view.title} · Yogan Hockey preview`;
+  document.title = `${view.title} · Hockey House preview`;
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 const theme = document.querySelector("#theme");

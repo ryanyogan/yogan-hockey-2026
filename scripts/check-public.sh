@@ -21,7 +21,7 @@ page() {
   local path="$1"
   local answer
   answer=$(curl -s -o "$body" --max-time 20 -w '%{http_code} %{redirect_url}' "https://$host$path" || true)
-  if [[ "$answer" == "200 " ]] && grep -q "Yogan Hockey" "$body"; then
+  if [[ "$answer" == "200 " ]] && grep -q "Hockey House" "$body"; then
     echo "ok      $path is the site, to anyone (200)"
   else
     echo "FAILED  $path answered ${answer:0:120}"

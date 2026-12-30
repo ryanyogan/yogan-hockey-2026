@@ -4,7 +4,7 @@
  * `apps/web/lib/app-splash.generated.ts`. Run by hand when the mark or a theme's colours change:
  * `pnpm app-icons`, then commit what changed. Needs ImageMagick (`magick`).
  *
- * The mark is the wordmark's initials, "Y/H" in Geist Mono Bold between two ledger rules, in
+ * The mark is the wordmark's initials, "H/H" in Geist Mono Bold between two ledger rules, in
  * the theme's ink on the theme's page. ImageMagick draws it once per theme from the font file;
  * `@vite-pwa/assets-generator` makes every size from that: the plain and maskable icons Chrome
  * asks for, Apple's touch icon, and a splash image per iPhone screen in each theme (iOS takes no
@@ -47,7 +47,7 @@ function magick(args: string[], input?: Buffer): Buffer {
 function mark(ink: string): Buffer {
   const letters = magick([
     ...["-background", "none", "-fill", ink, "-font", FONT, "-pointsize", "600"],
-    "label:Y/H",
+    "label:H/H",
     ...["-trim", "+repage", "-resize", `${LETTERS}x`, "png:-"],
   ]);
   const height = Number(magick(["png:-", "-format", "%h", "info:"], letters).toString());

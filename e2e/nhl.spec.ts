@@ -126,7 +126,7 @@ test("/nhl shows each standings view and the teams from a pasted URL, and reads 
 
   for (const { url, view, tables, also } of VIEWS) {
     await paste(url, async (page) => {
-      await expect(page).toHaveTitle("NHL standings · Yogan Hockey");
+      await expect(page).toHaveTitle("NHL standings · Hockey House");
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Standings by ${view}`);
       await expect(tabs(page).locator('[aria-current="page"]')).toHaveText("standings");
       await expect(views(page).locator('[aria-current="page"]')).toHaveText(view);
@@ -138,7 +138,7 @@ test("/nhl shows each standings view and the teams from a pasted URL, and reads 
   }
 
   await paste("/nhl?tab=teams", async (page) => {
-    await expect(page).toHaveTitle("NHL teams · Yogan Hockey");
+    await expect(page).toHaveTitle("NHL teams · Hockey House");
     await expect(tabs(page).locator('[aria-current="page"]')).toHaveText("teams");
     await expect(views(page)).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teams");

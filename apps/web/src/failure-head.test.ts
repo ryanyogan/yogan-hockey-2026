@@ -47,7 +47,7 @@ beforeEach(() => {
 describe("a page that answers", () => {
   it("says nothing to a search engine", async () => {
     expect(await headOf("/nhl/teams/21")).toEqual({
-      title: "Toronto Maple Leafs · Yogan Hockey",
+      title: "Toronto Maple Leafs · Hockey House",
       robots: [],
     });
   });
@@ -56,7 +56,7 @@ describe("a page that answers", () => {
 describe("a failure page asks not to be indexed, once", () => {
   it("at an address no route answers", async () => {
     expect(await headOf("/no/such/page")).toEqual({
-      title: "Not found · Yogan Hockey",
+      title: "Not found · Hockey House",
       robots: ["noindex"],
     });
   });
@@ -64,7 +64,7 @@ describe("a failure page asks not to be indexed, once", () => {
   it("for a team there is none of", async () => {
     vi.mocked(team.readTeamPage).mockRejectedValue(notFound());
     expect(await headOf("/nhl/teams/999")).toEqual({
-      title: "Team not found · Yogan Hockey",
+      title: "Team not found · Hockey House",
       robots: ["noindex"],
     });
   });
@@ -72,7 +72,7 @@ describe("a failure page asks not to be indexed, once", () => {
   it("for a game there is none of, on a tab of its own", async () => {
     vi.mocked(readGameRoute).mockRejectedValue(notFound());
     expect(await headOf("/nhl/games/1/scoring")).toEqual({
-      title: "Game not found · Yogan Hockey",
+      title: "Game not found · Hockey House",
       robots: ["noindex"],
     });
   });
@@ -80,7 +80,7 @@ describe("a failure page asks not to be indexed, once", () => {
   it("for a player there is none of", async () => {
     vi.mocked(readPlayer).mockRejectedValue(notFound());
     expect(await headOf("/players/1")).toEqual({
-      title: "Player not found · Yogan Hockey",
+      title: "Player not found · Hockey House",
       robots: ["noindex"],
     });
   });
@@ -88,7 +88,7 @@ describe("a failure page asks not to be indexed, once", () => {
   it("when a page's read fails", async () => {
     vi.mocked(team.readTeamPage).mockRejectedValue(new Error("ESPN did not answer"));
     expect(await headOf("/nhl/teams/21")).toEqual({
-      title: "Not answering · Yogan Hockey",
+      title: "Not answering · Hockey House",
       robots: ["noindex"],
     });
   });
@@ -96,7 +96,7 @@ describe("a failure page asks not to be indexed, once", () => {
   it("when a tab's read fails under a page that answered", async () => {
     vi.mocked(team.readTeamRosterPage).mockRejectedValue(new Error("ESPN did not answer"));
     expect(await headOf("/nhl/teams/21/roster")).toEqual({
-      title: "Not answering · Yogan Hockey",
+      title: "Not answering · Hockey House",
       robots: ["noindex"],
     });
   });

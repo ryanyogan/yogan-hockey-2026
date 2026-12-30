@@ -1,4 +1,4 @@
-# Yogan Hockey 2026: build spec
+# Hockey House build spec
 
 Current direction: [the original Tonight ledger restored by #121](design/original-restored.md) supersedes the later navigation redesign and canceled experiments. Family and fictional Rylan features remain retired; their older descriptions are historical. The site's framework, its routing and its caching are ADR 0009's, as section 2 describes them.
 
@@ -9,7 +9,7 @@ Things nobody has run yet are marked **(unverified)** and collected in [Unverifi
 
 ## 1. What the site is
 
-A family hockey dashboard at `hockey.yogan.dev`: live NHL scores, standings, teams and players from ESPN, a page per NHL game that shows the Game Stream while it is live and a Replay once it is final, a Prediction for every game, and a page for Rylan Yogan, the one Tracked Player.
+Hockey House is a family hockey dashboard at `hockey.yogan.dev` with live NHL scores, standings, teams and players from ESPN. Each game has a Game Stream while it is live and a Replay once it is final. The Picks page tracks Predictions against the final scores.
 
 It replaces the Parity Reference (`ryanyogan/yogan_hockey`, at `yogan-hockey.fly.dev`). The floor is what the Parity Reference's code does, not what its README says.
 

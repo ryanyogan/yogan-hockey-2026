@@ -19,8 +19,12 @@ test("the masthead is the dateline strip, the wordmark and the sections at any w
 
   // Desktop: the wordmark leads home.
   const masthead = page.getByRole("banner");
-  const wordmark = masthead.getByRole("link", { name: "Yogan Hockey" });
+  const wordmark = masthead.getByRole("link", { name: "Hockey House" });
   await expect(wordmark).toHaveAttribute("href", "/");
+  await expect(page.getByRole("contentinfo")).toContainText("Hockey House · 2026");
+  for (const label of ["application-name", "apple-mobile-web-app-title"]) {
+    await expect(page.locator(`meta[name="${label}"]`)).toHaveAttribute("content", "Hockey House");
+  }
   // The sections are written once, in a row of their own under the wordmark.
   const sections = page.getByRole("navigation", { name: "Site" });
   await expect(page.locator('nav[aria-label="Site"]')).toHaveCount(1);
@@ -121,11 +125,15 @@ test("the masthead is the dateline strip, the wordmark and the sections at any w
   await expect(places).toHaveText(SECTIONS);
   // A page that is nowhere marks no place.
   await expect(sectionNav.locator('[aria-current="page"]')).toHaveCount(0);
-  for (const place of await places.all()) {
-    const box = await place.boundingBox();
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-    expect(box?.width).toBeGreaterThanOrEqual(44);
-  }
+  const checkPhoneLinks = async () => {
+    expect(await sections.evaluate((nav) => nav.scrollWidth - nav.clientWidth)).toBe(0);
+    for (const place of await places.all()) {
+      const box = await place.boundingBox();
+      expect(box?.height).toBeGreaterThanOrEqual(44);
+      expect(box?.width).toBeGreaterThanOrEqual(44);
+    }
+  };
+  await checkPhoneLinks();
   // Tonight's line is one line, and nothing scrolls sideways.
   await expect(dateline.locator("span:visible")).toHaveText(/^9 games( · Picks \d+–\d+)?$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(phone.width);
@@ -141,6 +149,23 @@ test("the masthead is the dateline strip, the wordmark and the sections at any w
     "aria-pressed",
     "true",
   );
+  // The October fixture has a short date. Exercise the longest weekday and month together
+  // in the same strip, including the two theme controls, on the narrowest supported phone.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.evaluate(() => document.fonts.ready);
+  const date = strip.locator('[data-slot="masthead-date"]');
+  await date.evaluate((element) => {
+    if (element.firstChild) element.firstChild.textContent = "Wednesday, September 30";
+  });
+  await expect(date).toContainText("Wednesday, September 30");
+  const dateEnd = await date.evaluate((element) => element.getBoundingClientRect().right);
+  expect(dateEnd).toBeLessThan(
+    await theme.evaluate((element) => element.getBoundingClientRect().left),
+  );
+  await expect(theme).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await checkPhoneLinks();
+
   for (const path of [
     "/family/rylan",
     "/yogan",

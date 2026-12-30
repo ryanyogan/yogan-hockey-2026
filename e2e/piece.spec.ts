@@ -27,7 +27,7 @@ test("Home has the day's pieces in the page as it is sent, and a piece opens on 
   await preview.getByRole("link").click();
   await expect(page).toHaveURL("/pieces/2026-10-06-preview");
   await expect(page).toHaveTitle(
-    "Nine games tonight, and Buffalo is the firmest pick on the board · Yogan Hockey",
+    "Nine games tonight, and Buffalo is the firmest pick on the board · Hockey House",
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Nine games tonight, and Buffalo is the firmest pick on the board",
@@ -46,5 +46,5 @@ test("Home has the day's pieces in the page as it is sent, and a piece opens on 
   // A slug nothing was written for is the site's not-found page, answered 404.
   const missing = await page.request.get("/pieces/2026-01-01-preview");
   expect(missing.status()).toBe(404);
-  expect(await missing.text()).toContain("Not found · Yogan Hockey");
+  expect(await missing.text()).toContain("Not found · Hockey House");
 });

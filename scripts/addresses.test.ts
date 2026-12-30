@@ -14,7 +14,7 @@ import {
 const answer = (changes: Partial<Answer> = {}): Answer => ({
   status: 200,
   location: null,
-  title: "Standings · Yogan Hockey",
+  title: "Standings · Hockey House",
   type: "text/html",
   allow: null,
   ...changes,
@@ -87,8 +87,8 @@ describe("ownPath", () => {
 
 describe("titleOf", () => {
   it("reads the first title of a document", () => {
-    expect(titleOf("<head><title>Not found · Yogan Hockey</title></head><title>x</title>")).toBe(
-      "Not found · Yogan Hockey",
+    expect(titleOf("<head><title>Not found · Hockey House</title></head><title>x</title>")).toBe(
+      "Not found · Hockey House",
     );
     expect(titleOf("<p>no title</p>")).toBeNull();
   });

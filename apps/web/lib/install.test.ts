@@ -6,8 +6,8 @@ describe("the web app manifest", () => {
   const manifest = webAppManifest();
 
   it("names the app, and the home screen label fits under an icon", () => {
-    expect(manifest.name).toBe("Yogan Hockey");
-    expect(manifest.short_name).toBe("Hockey");
+    expect(manifest.name).toBe("Hockey House");
+    expect(manifest.short_name).toBe("Hockey House");
   });
 
   it("opens the whole site at its home page, without browser bars", () => {

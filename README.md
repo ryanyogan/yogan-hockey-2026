@@ -1,8 +1,10 @@
-# Yogan Hockey 2026
+# Hockey House
 
-The 2026 rebuild of [Yogan Hockey](https://github.com/ryanyogan/yogan_hockey): TypeScript on Cloudflare, with a backend on the Agents SDK and a TanStack Start (shadcn + Tailwind) UI, in one pnpm monorepo.
+Hockey House is the NHL scoreboard at [hockey.yogan.dev](https://hockey.yogan.dev). It tracks live games, standings and season results for model predictions.
 
-The site is built and deployed at hockey.yogan.dev. What is left is tracked against the parity checklist ([#55](https://github.com/ryanyogan/yogan-hockey-2026/issues/55)).
+I rebuilt the [original Elixir scoreboard](https://github.com/ryanyogan/yogan_hockey) in 2026 with TypeScript on Cloudflare. The Agents SDK backend and TanStack Start UI (shadcn + Tailwind) share one pnpm monorepo.
+
+What is left is tracked against the parity checklist ([#55](https://github.com/ryanyogan/yogan-hockey-2026/issues/55)).
 
 - **Spec:** [`docs/spec.md`](docs/spec.md) states the whole design, and ends with the assumptions nobody has run yet.
 - **Why:** the larger choices are recorded in [`docs/adr/`](docs/adr), and the vocabulary in [`GLOSSARY.md`](GLOSSARY.md).

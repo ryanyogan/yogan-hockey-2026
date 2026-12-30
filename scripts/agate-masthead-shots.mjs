@@ -6,7 +6,7 @@
 //
 // <site> is a dev server in fixture mode. It prints the width of each section's cell, and exits
 // 1 when a page scrolls sideways or, on a phone, the sections do. The six sections go a size
-// down below 390px, so the phone is shot at 360 and 375 as well as 390. The masthead is
+// down below 390px, so the phone is shot at 320, 360 and 375 as well as 390. The masthead is
 // specified by `docs/design/front-page` (#240), which `scripts/front-page-check.mjs` measures.
 
 import { mkdirSync } from "node:fs";
@@ -59,7 +59,7 @@ async function shot(name, path, width, { theme = "light", hover, scroll, height 
 
 for (const theme of ["light", "dark"])
   for (const width of [390, 1440]) await shot(`site-${width}-${theme}`, "/", width, { theme });
-for (const width of [360, 375, 768, 1024]) await shot(`site-${width}-light`, "/", width);
+for (const width of [320, 360, 375, 768, 1024]) await shot(`site-${width}-light`, "/", width);
 // The pointer on Teams, the page in Standings.
 await shot("site-hover-1440-light", "/nhl?tab=standings", 1440, { hover: `${NAV} a:nth-child(4)` });
 for (const width of [390, 1440])

@@ -4,7 +4,7 @@ import { expect, pageHydrated, test } from "./test";
 
 test("/players searches as the visitor types and keeps the search in the URL", async ({ page }) => {
   await page.goto("/players");
-  await expect(page).toHaveTitle("Players · Yogan Hockey");
+  await expect(page).toHaveTitle("Players · Hockey House");
 
   const box = page.getByRole("searchbox", { name: "player name" });
   const results = page.getByRole("table").getByRole("link");
@@ -52,7 +52,7 @@ test("/players/:id shows a player's season, games and career", async ({ page, re
   expect(legacy.headers().location).toContain("/players/4024123/games");
   await page.goto("/players/4024123?games=all");
   await expect(page).toHaveURL(/\/players\/4024123\/games/);
-  await expect(page).toHaveTitle("Auston Matthews · Yogan Hockey");
+  await expect(page).toHaveTitle("Auston Matthews · Hockey House");
 
   const header = page.locator('[data-slot="player-header"]');
   await expect(header.getByRole("heading", { name: /Auston Matthews/ })).toContainText("#34");

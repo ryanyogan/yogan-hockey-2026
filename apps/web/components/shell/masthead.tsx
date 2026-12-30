@@ -41,7 +41,7 @@ export function Masthead({ record }: { record: SeasonRecord | null }) {
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-30 h-(--safe-top) bg-background" />
       <div
         data-slot="dateline-strip"
-        className={`flex items-center justify-between gap-x-6 border-rule border-b pt-[14px] pb-[10px] tracking-[0.08em] md:grid md:grid-cols-[1fr_auto_1fr] ${SMALL_CAPS}`}
+        className={`flex items-center justify-between gap-x-6 max-[24.375rem]:gap-x-2 max-[22.5rem]:text-[12px] max-[22.5rem]:tracking-[0.04em] border-rule border-b pt-[14px] pb-[10px] tracking-[0.08em] md:grid md:grid-cols-[1fr_auto_1fr] ${SMALL_CAPS}`}
       >
         <p data-slot="masthead-date" className="whitespace-nowrap">
           <MastheadDate />
@@ -63,12 +63,12 @@ export function Masthead({ record }: { record: SeasonRecord | null }) {
         className="sticky top-(--safe-top) z-30 border-rule border-b bg-background"
       >
         {/*
-          Six places fit a 360px phone. On a narrower one the line scrolls inside itself, as it
-          did before #240, so the page never scrolls sideways (6px at 320).
+          Below 360px the links borrow 8px of each page margin to keep six 44px targets.
+          Keep the row scrollable for larger text settings.
         */}
         <nav
           aria-label="Site"
-          className="flex whitespace-nowrap max-md:overflow-x-auto max-md:[scrollbar-width:none] md:flex-wrap md:justify-center md:gap-x-10 md:py-[10px]"
+          className="flex whitespace-nowrap max-[22.5rem]:-mx-2 max-md:overflow-x-auto max-md:[scrollbar-width:none] md:flex-wrap md:justify-center md:gap-x-10 md:py-[10px]"
         >
           <SectionLinks />
         </nav>
